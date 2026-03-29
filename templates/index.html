@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>👗 Fashion Recommender</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin-top: 40px;
+            color: #444;
+        }
+
+        form {
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            width: 60%;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        input[type=file] {
+            margin: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        button {
+            background: linear-gradient(135deg, #FF758C, #FF7EB3);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        img {
+            width: 200px;
+            border-radius: 12px;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        img:hover {
+            transform: scale(1.08);
+        }
+
+        .results {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .category {
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+
+        .query-img {
+            border: 3px solid #FF7EB3;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>👗 Fashion Recommender System</h1>
+    <form action="/" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*" required>
+        <button type="submit">Find Similar Fashion</button>
+    </form>
+
+    {% if query %}
+        <h3>Your Uploaded Image:</h3>
+        <img class="query-img" src="{{ url_for('static', filename='uploads/' + query) }}">
+        <div class="category">Detected Category: <b>{{ category }}</b></div>
+        <h3>Recommended Similar Items:</h3>
+        <div class="results">
+            {% for img in results %}
+                <img src="{{ url_for('serve_dataset', filename=img) }}">
+            {% endfor %}
+        </div>
+    {% endif %}
+</body>
+</html>

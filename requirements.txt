@@ -1,0 +1,6 @@
+torch
+transformers
+faiss-cpu
+flask
+pillow
+numpy
